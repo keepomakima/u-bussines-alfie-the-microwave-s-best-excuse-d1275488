@@ -40,12 +40,16 @@ def validate_entry(text: str) -> int:
     return 0
 
 
+def write_entry(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def main() -> int:
     if validate_entry(TEXT) != 0:
         return 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(ENTRY_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT)
+    write_entry(ENTRY_PATH, TEXT)
     return 0
 
 
